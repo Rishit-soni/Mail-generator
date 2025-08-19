@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Rishit – Job Mail Builder</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <h1>📨 Job Mail Builder</h1>
+        <p class="subtitle">
+          Generate Email or WhatsApp text for Angular / MEAN roles
+        </p>
+      </header>
+
+      <section class="card">
+        <h2 class="card-title">Inputs</h2>
+
+        <div class="grid">
+          <label class="field">
+            <span>Recipient Email (HR)</span>
+            <input
+              id="recipientEmail"
+              type="email"
+              placeholder="e.g. hr@xceltec.com"
+            />
+          </label>
+
+          <label class="field">
+            <span>Company Override (optional)</span>
+            <input
+              id="companyOverride"
+              type="text"
+              placeholder="Override extracted company"
+            />
+          </label>
+
+          <label class="field">
+            <span>Your Name</span>
+            <input id="yourName" type="text" value="Rishit Rajpara" />
+          </label>
+
+          <label class="field">
+            <span>Your Email</span>
+            <input
+              id="yourEmail"
+              type="email"
+              value="rishitrajpara@gmail.com"
+            />
+          </label>
+
+          <label class="field">
+            <span>Your Phone</span>
+            <input id="yourPhone" type="tel" value="+91-83203 14737" />
+          </label>
+
+          <label class="field">
+            <span>Job Title (optional)</span>
+            <input
+              id="jobTitle"
+              type="text"
+              placeholder="Angular Developer / MEAN Stack Developer"
+            />
+          </label>
+        </div>
+
+        <div class="row">
+          <div class="role">
+            <label
+              ><input type="radio" name="role" value="Angular" checked />
+              Angular</label
+            >
+            <label
+              ><input type="radio" name="role" value="MEAN" /> MEAN Stack</label
+            >
+          </div>
+
+          <label class="toggle">
+            <input id="mentionCompany" type="checkbox" checked />
+            <span>Mention company name</span>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button id="buildEmail" class="btn primary">Generate Email</button>
+          <button id="buildWhatsApp" class="btn">Generate WhatsApp</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Output</h2>
+
+        <label class="field">
+          <span>Subject</span>
+          <div class="copy-row">
+            <input id="subjectOut" type="text" readonly />
+            <button class="copy-btn" data-copy="subjectOut">Copy</button>
+          </div>
+        </label>
+
+        <label class="field">
+          <span>Email Body</span>
+          <div class="copy-row">
+            <textarea id="bodyOut" rows="10" readonly></textarea>
+            <button class="copy-btn" data-copy="bodyOut">Copy</button>
+          </div>
+        </label>
+
+        <label class="field">
+          <span>WhatsApp Message</span>
+          <div class="copy-row">
+            <textarea id="waOut" rows="6" readonly></textarea>
+            <button class="copy-btn" data-copy="waOut">Copy</button>
+          </div>
+        </label>
+
+        <div id="toast" class="toast"></div>
+      </section>
+
+      <footer class="footer">Built by Rishit • Mobile Friendly ✨</footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
