@@ -8,6 +8,7 @@
   --border: #1f2a44;
   --radius: 14px;
 }
+
 * {
   box-sizing: border-box;
 }
@@ -21,18 +22,6 @@ body {
   max-width: 900px;
   margin: 0 auto;
   padding: 16px;
-}
-.header {
-  text-align: center;
-  margin: 20px 0;
-}
-.header h1 {
-  margin: 0;
-  font-size: 24px;
-}
-.subtitle {
-  color: var(--muted);
-  font-size: 14px;
 }
 
 .card {
@@ -76,6 +65,7 @@ body {
   color: var(--text);
   font-size: 14px;
 }
+
 .row {
   display: flex;
   gap: 14px;
@@ -90,6 +80,9 @@ body {
   display: flex;
   align-items: center;
   gap: 6px;
+}
+.hidden {
+  display: none;
 }
 
 .actions {
@@ -139,6 +132,7 @@ body {
   margin: 20px 0;
   font-size: 12px;
 }
+
 .toast {
   opacity: 0;
   transition: 0.25s;
@@ -152,4 +146,21 @@ body {
 }
 .toast.show {
   opacity: 1;
+}
+
+/* Output visibility + animation */
+.output-block {
+  display: none;
+  margin-bottom: 14px;
+  animation: fadeIn 0.25s ease-in-out;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

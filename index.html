@@ -12,23 +12,28 @@
   </head>
   <body>
     <div class="app">
-      <header class="header">
-        <h1>📨 Job Mail Builder</h1>
-        <p class="subtitle">
-          Generate Email or WhatsApp text for Angular / MEAN roles
-        </p>
-      </header>
-
       <section class="card">
         <h2 class="card-title">Inputs</h2>
 
         <div class="grid">
           <label class="field">
             <span>Recipient Email (HR)</span>
+            <div class="copy-row">
+              <input
+                id="recipientEmail"
+                type="email"
+                placeholder="e.g. hr@company.com"
+              />
+              <button class="copy-btn" data-copy="recipientEmail">Copy</button>
+            </div>
+          </label>
+
+          <label class="field">
+            <span>Recipient Name (optional)</span>
             <input
-              id="recipientEmail"
-              type="email"
-              placeholder="e.g. hr@xceltec.com"
+              id="recipientName"
+              type="text"
+              placeholder="e.g. Rahul Shah"
             />
           </label>
 
@@ -39,25 +44,6 @@
               type="text"
               placeholder="Override extracted company"
             />
-          </label>
-
-          <label class="field">
-            <span>Your Name</span>
-            <input id="yourName" type="text" value="Rishit Rajpara" />
-          </label>
-
-          <label class="field">
-            <span>Your Email</span>
-            <input
-              id="yourEmail"
-              type="email"
-              value="rishitrajpara@gmail.com"
-            />
-          </label>
-
-          <label class="field">
-            <span>Your Phone</span>
-            <input id="yourPhone" type="tel" value="+91-83203 14737" />
           </label>
 
           <label class="field">
@@ -90,13 +76,15 @@
         <div class="actions">
           <button id="buildEmail" class="btn primary">Generate Email</button>
           <button id="buildWhatsApp" class="btn">Generate WhatsApp</button>
+          <button id="buildLiGeneral" class="btn">LinkedIn General</button>
+          <button id="buildLiSpecific" class="btn">LinkedIn Specific</button>
         </div>
       </section>
 
       <section class="card">
         <h2 class="card-title">Output</h2>
 
-        <label class="field">
+        <label class="field hidden" id="subjectWrap">
           <span>Subject</span>
           <div class="copy-row">
             <input id="subjectOut" type="text" readonly />
@@ -104,7 +92,7 @@
           </div>
         </label>
 
-        <label class="field">
+        <label class="field hidden" id="bodyWrap">
           <span>Email Body</span>
           <div class="copy-row">
             <textarea id="bodyOut" rows="10" readonly></textarea>
@@ -112,7 +100,7 @@
           </div>
         </label>
 
-        <label class="field">
+        <label class="field hidden" id="waWrap">
           <span>WhatsApp Message</span>
           <div class="copy-row">
             <textarea id="waOut" rows="6" readonly></textarea>
@@ -120,10 +108,26 @@
           </div>
         </label>
 
+        <label class="field hidden" id="liGeneralWrap">
+          <span>LinkedIn General</span>
+          <div class="copy-row">
+            <textarea id="liGeneralOut" rows="10" readonly></textarea>
+            <button class="copy-btn" data-copy="liGeneralOut">Copy</button>
+          </div>
+        </label>
+
+        <label class="field hidden" id="liSpecificWrap">
+          <span>LinkedIn Specific</span>
+          <div class="copy-row">
+            <textarea id="liSpecificOut" rows="10" readonly></textarea>
+            <button class="copy-btn" data-copy="liSpecificOut">Copy</button>
+          </div>
+        </label>
+
         <div id="toast" class="toast"></div>
       </section>
 
-      <footer class="footer">Built by Rishit • Mobile Friendly ✨</footer>
+      <footer class="footer">Built by Rishit • For Rishit ✨</footer>
     </div>
 
     <script src="app.js"></script>
