@@ -41,15 +41,15 @@ function build({
   const hrName = recipientName?.trim() || "[HR’s Name]";
 
   const resumeLink = isAngular
-    ? "https://drive.google.com/file/d/15P9MuRLABSmfAwlM0BxN3lfWZXtoqBCC/view?usp=sharing"
-    : "https://drive.google.com/file/d/1WmETaR2zNesFTApgUewxkYotsPDEp0Y_/view?usp=sharing";
+    ? "https://drive.google.com/file/d/15P9MuRLABSmfAwlM0BxN3lfWZXtoqBCC/view"
+    : "https://drive.google.com/file/d/1WmETaR2zNesFTApgUewxkYotsPDEp0Y_/view";
 
   // Subject
   const subject = mentionCompany
     ? `Application for ${finalJob} at ${company} – ${yourName}`
     : `Application for ${finalJob} – ${yourName}`;
 
-  // Email
+  // Email body (fixed format)
   const bodyRole = isAngular
     ? `With 2 years of experience in frontend development using Angular, TypeScript, and modern UI frameworks, I am excited about the opportunity to contribute to your team.`
     : `With 2 years of experience in full-stack development using MongoDB, Express.js, Angular, and Node.js, I am excited about the opportunity to contribute to your team.`;
@@ -62,7 +62,10 @@ I am writing to express my interest in the ${finalJob} position ${
     mentionCompany ? "at " + company : ""
   }. ${bodyRole}
 
-I have attached my resume for your review. I would welcome the opportunity to discuss how my skills and experience align with the role and your goals.
+I have attached my resume for your review.
+${resumeLink}
+
+I would welcome the opportunity to discuss how my skills and experience align with the role and your goals.
 
 Thank you for your time and consideration. I look forward to hearing from you.
 
@@ -70,8 +73,7 @@ Warm regards,
 ${yourName}
 ${yourPhone}
 ${yourEmail}
-${yourLinkedIn}
-${resumeLink}`;
+${yourLinkedIn}`;
 
   // WhatsApp
   const wa = `Hi ${hrName},
@@ -79,7 +81,10 @@ This is ${yourName}. I came across your job posting for ${finalJob}.
 I have 2 years of experience in ${
     isAngular ? "Angular" : "MEAN stack"
   } development.
-Here is my resume: ${resumeLink}
+
+Here is my resume:
+${resumeLink}
+
 Could you please share more details about this role?
 Thanks!`;
 
@@ -89,7 +94,8 @@ Thanks!`;
 
 I hope you’re doing well. My name is ${yourName}, and I am an Angular Developer with 2 years of professional experience. I specialize in Angular, TypeScript, RxJS, and UI optimization, with hands-on experience in micro frontends, real-time applications, and Cypress testing.
 
-I am currently exploring new opportunities where I can contribute my skills and grow further. Please find my resume here: ${resumeLink}
+I am currently exploring new opportunities where I can contribute my skills and grow further. Please find my resume here:
+${resumeLink}
 
 Looking forward to your response.
 
@@ -100,7 +106,8 @@ ${yourName}
 
 I hope you’re doing well. My name is ${yourName}, and I am a MEAN Stack Developer with 2 years of professional experience. I specialize in Angular, Node.js, Express.js, and MongoDB, with expertise in building full-stack applications, micro frontends, and real-time features with WebSockets.
 
-I am currently exploring new opportunities where I can contribute my skills and grow further. Please find my resume here: ${resumeLink}
+I am currently exploring new opportunities where I can contribute my skills and grow further. Please find my resume here:
+${resumeLink}
 
 Looking forward to your response.
 
@@ -119,7 +126,8 @@ I came across the Angular Developer role at ${company}, and I am very interested
 • Developing a custom UI library with Storybook for reusability  
 • Optimizing performance and improving testing efficiency with Cypress CI  
 
-I believe my background aligns well with the requirements of this role. Here is my resume for your review: ${resumeLink}
+I believe my background aligns well with the requirements of this role. Here is my resume for your review:
+${resumeLink}
 
 Looking forward to your response.
 
@@ -135,7 +143,8 @@ I came across the MEAN Stack Developer role at ${company}, and I am very interes
 • Building real-time communication features with WebSockets  
 • Optimizing backend APIs and ensuring efficient database design  
 
-I believe my background aligns well with the requirements of this role. Here is my resume for your review: ${resumeLink}
+I believe my background aligns well with the requirements of this role. Here is my resume for your review:
+${resumeLink}
 
 Looking forward to your response.
 
